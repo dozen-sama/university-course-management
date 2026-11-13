@@ -4,7 +4,8 @@ const addCrudRoutes = require('./crudRoutes');
 const controller = require('../controllers/courseController');
 
 const router = express.Router();
-addCrudRoutes(router, controller);
+// Course нэмэх, засах: admin, teacher. Устгах: зөвхөн admin
+addCrudRoutes(router, controller, { canWrite: ['admin', 'teacher'], canDelete: ['admin'] });
 
 // Relationship: course-ийн багш, өрөө, тэнхим
 router.get('/:id/teacher', controller.getTeacher);

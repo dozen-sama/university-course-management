@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "code": "M.SW322",
+    "name": "Web system and technology",
+    "credits": 3,
+    "departmentId": 1,
+    "teacherId": 1,
+    "roomId": 1
+  },
+  {
+    "id": 2,
+    "code": "M.SW317",
+    "name": "Computer modelling and simulations",
+    "credits": 3,
+    "departmentId": 1,
+    "teacherId": 2,
+    "roomId": 3
+  }
+]
