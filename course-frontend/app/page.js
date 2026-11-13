@@ -1,17 +1,27 @@
 import Link from "next/link";
+import Welcome from "@/components/Welcome";
 
-// Нүүр хуудас (Server Component: "use client" байхгүй тул серверт render хийгдэнэ)
+// Нүүр хуудас: Server Component. Зөвхөн <Welcome /> нь Client Component.
 export default function Home() {
   return (
     <>
       <h1>University Course Management</h1>
+      <Welcome />
       <div className="card">
-        <p>M.SW322 Вэб систем ба технологи, лаборатори №3–4.</p>
+        <p>M.SW322 Вэб систем ба технологи, лаборатори №3–6.</p>
         <ul>
-          <li><Link href="/login">Нэвтрэх</Link> → <Link href="/dashboard">Dashboard</Link></li>
-          <li><Link href="/courses-client">CSR: /courses-client</Link> (браузерт fetch)</li>
-          <li><Link href="/courses-server">SSR: /courses-server</Link> (хүсэлт бүрт серверт)</li>
-          <li><Link href="/about-courses">SSG: /about-courses</Link> (build хийхэд нэг удаа)</li>
+          <li>
+            <Link href="/courses">Courses</Link>: Server Component жагсаалт, хайлт (useState, useMemo), memo
+          </li>
+          <li>
+            <Link href="/students">Students</Link>: token-той fetch, next/dynamic-ээр StudentDetails
+          </li>
+          <li>
+            <Link href="/reports">Reports</Link>: React.lazy болон next/dynamic-ээр тайлан ачаалах
+          </li>
+          <li>
+            <Link href="/dashboard">Dashboard</Link>: role-оос хамаарах товч (CourseActions)
+          </li>
         </ul>
       </div>
     </>

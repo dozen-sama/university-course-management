@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useUser } from "@/context/UserContext";
 import { login } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { setUser } = useUser();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -16,7 +18,8 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      await login(username, password); // амжилттай бол token localStorage-д хадгалагдана
+      const data = await login(username, password); // амжилттай бол token localStorage-д хадгалагдана
+      setUser({ username: data.user.username, role: data.user.role }); // Context-д хэрэглэгчийг хадгална
       router.push("/dashboard");
     } catch (err) {
       setError(err.message); // жишээ нь "Invalid username or password"

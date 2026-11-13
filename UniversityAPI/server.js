@@ -21,6 +21,16 @@ app.use(cors({ origin: 'http://localhost:3001' }));
 // Request-ийн body-д ирсэн JSON-ийг уншиж req.body болгоно
 app.use(express.json());
 
+// Ирсэн хүсэлт бүрийг терминалд бичнэ: "GET /public/courses 200 3ms"
+// (Лаб 5–6: no-store ба revalidate-ийн ялгааг API-д хэдэн хүсэлт ирснээр харахад хэрэглэнэ)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
+  });
+  next();
+});
+
 app.get('/', (req, res) => {
   res.json({ message: 'University Course Management API' });
 });

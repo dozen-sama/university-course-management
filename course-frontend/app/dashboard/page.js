@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { apiFetch, clearToken, getToken } from "@/lib/api";
+import CourseActions, { canWrite as userCanWrite } from "@/components/CourseActions";
+import UserInfo from "@/components/UserInfo";
+import { useUser } from "@/context/UserContext";
+import { apiFetch, clearToken } from "@/lib/api";
 
 const EMPTY_FORM = { code: "", name: "", credits: "3", departmentId: "", teacherId: "", roomId: "" };
 
@@ -13,7 +16,7 @@ function toId(value) {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState(null);
+  const { user, setUser, loading: userLoading } = useUser(); // Лаб 5–6: хэрэглэгчийг Context-оос авна
   const [courses, setCourses] = useState([]);
   const [options, setOptions] = useState({ departments: [], teachers: [], rooms: [] });
   const [selected, setSelected] = useState(null); // дэлгэрэнгүй харж буй course
@@ -22,37 +25,37 @@ export default function DashboardPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // Role-оос хамаарах эрх (backend-ийн бодлоготой ижил).
-  // Товчийг нуух нь зөвхөн UI. Жинхэнэ хамгаалалт нь backend-ийн 403.
-  const canWrite = user?.role === "admin" || user?.role === "teacher";
-  const canDelete = user?.role === "admin";
+  const [directResult, setDirectResult] = useState(""); // 403 туршилтын үр дүн
+
+  // Role-оос хамаарах эрх (backend-ийн бодлоготой ижил). Товчнууд нь CourseActions дотор.
+  const canWrite = userCanWrite(user);
 
   async function loadCourses() {
     setCourses(await apiFetch("/courses"));
   }
 
-  // Хуудас нээгдэхэд нэг удаа: token шалгаад хэрэглэгч, жагсаалтыг татна
+  // Context хэрэглэгчийг сэргээж дуусмагц жагсаалтыг татна. Нэвтрээгүй бол /login руу.
   useEffect(() => {
-    if (!getToken()) {
+    if (userLoading) return;
+    if (!user) {
       router.replace("/login");
       return;
     }
     (async () => {
       try {
-        const [me, courseList, departments, teachers, rooms] = await Promise.all([
-          apiFetch("/auth/me"),
+        const [courseList, departments, teachers, rooms] = await Promise.all([
           apiFetch("/courses"),
           apiFetch("/departments"),
           apiFetch("/teachers"),
           apiFetch("/rooms"),
         ]);
-        setUser(me);
         setCourses(courseList);
         setOptions({ departments, teachers, rooms });
       } catch (err) {
         if (err.status === 401) {
           // token хүчингүй эсвэл хугацаа нь дууссан → дахин нэвтрэх
           clearToken();
+          setUser(null);
           router.replace("/login");
           return;
         }
@@ -61,7 +64,7 @@ export default function DashboardPage() {
         setLoading(false);
       }
     })();
-  }, [router]);
+  }, [user, userLoading, router, setUser]);
 
   async function showDetails(course) {
     setError("");
@@ -137,25 +140,35 @@ export default function DashboardPage() {
     }
   }
 
+  // Role-оос үл хамааран DELETE хүсэлтийг шууд илгээнэ.
+  // student эрхээр дарахад UI товч нуугдсан ч backend өөрөө 403 буцаадгийг батална.
+  async function sendDirectDelete() {
+    setDirectResult("");
+    try {
+      await apiFetch("/courses/1", { method: "DELETE" });
+      setDirectResult("204: устгагдлаа (admin эрх)");
+      await loadCourses();
+    } catch (err) {
+      setDirectResult(`${err.status}: ${err.message}`);
+    }
+  }
+
   function handleLogout() {
     clearToken();
+    setUser(null);
     router.push("/login");
   }
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
-  if (loading) return <p>Ачаалж байна...</p>;
+  if (userLoading || loading) return <p>Ачаалж байна...</p>;
 
   return (
     <>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h1>Dashboard</h1>
         <div className="row">
-          {user && (
-            <span>
-              {user.username} <span className="badge">{user.role}</span>
-            </span>
-          )}
+          <UserInfo />
           <button className="secondary" onClick={handleLogout}>
             Logout
           </button>
@@ -185,25 +198,25 @@ export default function DashboardPage() {
                 <td>{course.code}</td>
                 <td>{course.name}</td>
                 <td>{course.credits}</td>
-                <td className="row">
-                  <button className="secondary" onClick={() => showDetails(course)}>
-                    Дэлгэрэнгүй
-                  </button>
-                  {canWrite && (
-                    <button className="secondary" onClick={() => openEdit(course)}>
-                      Засах
-                    </button>
-                  )}
-                  {canDelete && (
-                    <button className="danger" onClick={() => handleDelete(course)}>
-                      Устгах
-                    </button>
-                  )}
+                <td>
+                  <CourseActions course={course} onView={showDetails} onEdit={openEdit} onDelete={handleDelete} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="card">
+        <h2>Эрхийн туршилт: backend 403</h2>
+        <p className="muted">
+          Энэ товч role шалгахгүйгээр <code>DELETE /courses/1</code> хүсэлтийг шууд илгээнэ. student эсвэл teacher
+          эрхээр дарвал backend 403 буцаана. (Анхаар: admin эрхээр дарвал 1-р хичээл үнэхээр устгагдана.)
+        </p>
+        <button className="danger" onClick={sendDirectDelete}>
+          DELETE /courses/1 шууд илгээх
+        </button>
+        {directResult && <p className={directResult.startsWith("403") ? "error" : "success"}>{directResult}</p>}
       </div>
 
       {selected && (
