@@ -6,6 +6,10 @@ const cors = require('cors');
 const logger = require('./middleware/logger');
 const errorHandler = require('./middleware/errorHandler');
 
+const path = require('path');
+const swaggerUI = require('swagger-ui-express');
+const YAML = require('yamljs'); 
+
 // JWT_SECRET байхгүй бол token үүсгэж чадахгүй тул серверийг асаахгүй
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET is not set. Copy .env.example to .env and set it.');
@@ -24,6 +28,9 @@ app.use(express.json());
 
 // Ирсэн хүсэлт бүрийг терминалд бичнэ: (middleware/logger.js)
 app.use(logger);
+
+const swaggerDocument = YAML.load(path.join(__dirname, 'swagger', 'openapi.yaml'));
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
 app.get('/', (req, res) => {
   res.json({ message: 'University Course Management API' });

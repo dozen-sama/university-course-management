@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: University Course Management API
+  version: 1.0.0
+  description: Веб систем ба технологи 
+servers:
+  - url: http://localhost:3000
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Course:
+      type: object
+      required: [code, name, credits]
+      properties:
+        id:
+          type: integer
+          example: 1
+        code:
+          type: string
+          example: M.SW322
+        name:
+          type: string
+          example: Web system and technology
+        credits:
+          type: integer
+          example: 3
+
+paths:
+  /auth/login:
+    post:
+      summary: Нэвтэрч JWT token авах
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  example: admin
+                password:
+                  type: string
+                  example: admin123
+      responses:
+        '200':
+          description: Амжилттай, token буцаана
+        '400':
+          description: username эсвэл password дутуу
+        '401':
+          description: Нэвтрэх нэр эсвэл нууц үг буруу
+
+  /courses:
+    get:
+      summary: Бүх хичээлийн жагсаалт авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Амжилттай
+        '401':
+          description: Нэвтрэх шаардлагатай
+    post:
+      summary: Шинэ хичээл нэмэх
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '201':
+          description: Амжилттай нэмэгдсэн
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+
+  /courses/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Нэг хичээлийн мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Хичээлийн мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Хичээл олдсонгүй
+    put:
+      summary: Хичээл засах
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Хичээл олдсонгүй
+    delete:
+      summary: Хичээл устгах
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Амжилттай устгасан
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Хичээл олдсонгүй
