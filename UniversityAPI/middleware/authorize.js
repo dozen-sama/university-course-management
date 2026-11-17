@@ -1,13 +1,14 @@
-// Authorization: "Чамд энэ үйлдлийг хийх эрх байгаа юу?" гэдгийг шалгана.
-// authenticateToken-ий ДАРАА ажиллана (req.user-ийг тэр бөглөдөг).
-// Хэрэглээ: authorizeRoles('admin', 'teacher')
 function authorizeRoles(...roles) {
   return (req, res, next) => {
-    if (!req.user || !roles.includes(req.user.role)) {
+    // Нэвтрээгүй (authenticateToken ажиллаагүй) → 401
+    if (!req.user) {
+      return res.status(401).json({ message: 'Authentication required' });
+    }
+    // Нэвтэрсэн ч role нь зөвшөөрөгдөөгүй → 403
+    if (!roles.includes(req.user.role)) {
       return res.status(403).json({ message: 'Permission denied' });
     }
     next();
   };
 }
-
 module.exports = { authorizeRoles };

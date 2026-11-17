@@ -5,7 +5,7 @@
 const { authenticateToken } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/authorize');
 
-function addCrudRoutes(router, controller, { canWrite, canDelete }) {
+function addCrudRoutes(router, controller, { canWrite, canDelete, validate = (req, res, next) => next() }) {
   // Энэ router-ийн бүх замд эхлээд token шалгана (дараа нь нэмэх relationship замуудад ч хамаарна)
   router.use(authenticateToken);
 
@@ -14,8 +14,8 @@ function addCrudRoutes(router, controller, { canWrite, canDelete }) {
 
   router.get('/', controller.list); // GET    /resource
   router.get('/:id', controller.getOne); // GET    /resource/:id
-  router.post('/', write, controller.create); // POST   /resource
-  router.put('/:id', write, controller.replace); // PUT    /resource/:id
+  router.post('/', write, validate, controller.create); // POST   /resource
+  router.put('/:id', write, validate, controller.replace); // PUT    /resource/:id
   router.patch('/:id', write, controller.patch); // PATCH  /resource/:id
   router.delete('/:id', remove, controller.remove); // DELETE /resource/:id
 }

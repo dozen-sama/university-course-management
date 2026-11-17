@@ -3,7 +3,8 @@
 require('dotenv').config({ quiet: true }); // .env файлын утгуудыг process.env-д ачаална
 const express = require('express');
 const cors = require('cors');
-const HttpError = require('./utils/HttpError');
+const logger = require('./middleware/logger');
+const errorHandler = require('./middleware/errorHandler');
 
 // JWT_SECRET байхгүй бол token үүсгэж чадахгүй тул серверийг асаахгүй
 if (!process.env.JWT_SECRET) {
@@ -21,15 +22,8 @@ app.use(cors({ origin: 'http://localhost:3001' }));
 // Request-ийн body-д ирсэн JSON-ийг уншиж req.body болгоно
 app.use(express.json());
 
-// Ирсэн хүсэлт бүрийг терминалд бичнэ: "GET /public/courses 200 3ms"
-// (Лаб 5–6: no-store ба revalidate-ийн ялгааг API-д хэдэн хүсэлт ирснээр харахад хэрэглэнэ)
-app.use((req, res, next) => {
-  const start = Date.now();
-  res.on('finish', () => {
-    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
-  });
-  next();
-});
+// Ирсэн хүсэлт бүрийг терминалд бичнэ: (middleware/logger.js)
+app.use(logger);
 
 app.get('/', (req, res) => {
   res.json({ message: 'University Course Management API' });
@@ -50,19 +44,8 @@ app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
 });
 
-// Алдаа барих middleware (4 параметртэй)
-app.use((err, req, res, next) => {
-  // Service давхаргаас шидсэн алдаа (400, 401, 404, 409 г.м.)
-  if (err instanceof HttpError) {
-    return res.status(err.status).json({ message: err.message });
-  }
-  // Буруу JSON илгээсэн
-  if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ message: 'Invalid JSON body' });
-  }
-  console.error(err);
-  res.status(500).json({ message: 'Internal server error' });
-});
+// Алдаа барих middleware
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
