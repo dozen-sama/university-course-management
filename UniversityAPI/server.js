@@ -21,7 +21,7 @@ const PORT = process.env.PORT || 3000;
 
 // Frontend (Next.js, port 3001)-ээс хандахыг зөвшөөрнө.
 // Браузер өөр origin (порт)-оос ирсэн хүсэлтийг CORS header-гүй бол хаадаг.
-app.use(cors({ origin: 'http://localhost:3001' }));
+app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3001' }));
 
 // Request-ийн body-д ирсэн JSON-ийг уншиж req.body болгоно
 app.use(express.json());

@@ -60,6 +60,21 @@ paths:
       summary: Бүх хичээлийн жагсаалт авах
       security:
         - BearerAuth: []
+      parameters:
+        - name: credits
+          in: query
+          required: false
+          description: Кредитээр шүүх
+          schema:
+            type: integer
+            example: 3
+        - name: code
+          in: query
+          required: false
+          description: Хичээлийн кодоор шүүх
+          schema:
+            type: string
+            example: M.SW322
       responses:
         '200':
           description: Амжилттай
