@@ -55,18 +55,18 @@ Git түүх: `lab01` → `lab02` → `lab03-04` → `lab05-06` commit-ууд. �
 ### Лаб 1: Students, Courses
 ```bash
 curl http://localhost:3000/
-curl "http://localhost:3000/students?search=bat"
-curl "http://localhost:3000/courses?credits=3"
+curl "http://localhost:3000/api/students?search=bat"
+curl "http://localhost:3000/api/courses?credits=3"
 ```
 Лаб 3-аас хойш `/students`, `/courses` token шаарддаг. Postman-ийн "00 Login" folder-ийг эхлээд ажиллуулбал token автоматаар тавигдана.
 
 ### Лаб 2: Departments, Teachers, Rooms, Relationships
 ```bash
-TOKEN=$(curl -s -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" \
+TOKEN=$(curl -s -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"admin123"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
-curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/departments/1/teachers
-curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/courses/1/teacher
-curl -H "Authorization: Bearer $TOKEN" "http://localhost:3000/rooms?minCapacity=40"
+curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/api/departments/1/teachers
+curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/api/courses/1/teacher
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:3000/api/rooms?minCapacity=40"
 ```
 
 ### Лаб 3–4: Auth, эрх, CSR/SSR/SSG

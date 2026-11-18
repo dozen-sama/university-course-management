@@ -2,7 +2,7 @@
 // Token-ийг localStorage-д хадгална (сургалтын хувилбар). HttpOnly cookie илүү аюулгүй,
 // учир нь JavaScript түүнийг уншиж чадахгүй тул XSS халдлагаар token хулгайлагдахгүй.
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
 
 const TOKEN_KEY = "token";
 

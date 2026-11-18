@@ -36,15 +36,15 @@ app.get('/', (req, res) => {
   res.json({ message: 'University Course Management API' });
 });
 
-app.use('/auth', require('./routes/auth'));
-app.use('/public', require('./routes/public'));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/public', require('./routes/public'));
 
 // Доорх бүх resource token шаардана (routes/crudRoutes.js-ийг үз)
-app.use('/students', require('./routes/students'));
-app.use('/courses', require('./routes/courses'));
-app.use('/departments', require('./routes/departments'));
-app.use('/teachers', require('./routes/teachers'));
-app.use('/rooms', require('./routes/rooms'));
+app.use('/api/students', require('./routes/students'));
+app.use('/api/courses', require('./routes/courses'));
+app.use('/api/departments', require('./routes/departments'));
+app.use('/api/teachers', require('./routes/teachers'));
+app.use('/api/rooms', require('./routes/rooms'));
 
 // Дээрх замуудын алинд ч тохироогүй хүсэлт → 404
 app.use((req, res) => {
