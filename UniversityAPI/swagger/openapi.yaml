@@ -18,6 +18,7 @@ components:
       properties:
         id:
           type: integer
+          readOnly: true
           example: 1
         code:
           type: string
@@ -28,10 +29,101 @@ components:
         credits:
           type: integer
           example: 3
+        departmentId:
+          type: integer
+          description: Заавал биш. Ирвэл тухайн тэнхим байх ёстой
+          example: 1
+        teacherId:
+          type: integer
+          description: Заавал биш. Ирвэл тухайн багш байх ёстой
+          example: 1
+        roomId:
+          type: integer
+          description: Заавал биш. Ирвэл тухайн өрөө байх ёстой
+          example: 1
+    Room:
+      type: object
+      required: [code, building, capacity]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 1
+        code:
+          type: string
+          example: "2201"
+        building:
+          type: string
+          example: "2"
+        capacity:
+          type: integer
+          example: 35
+    Student:
+      type: object
+      required: [firstName, lastName, email]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 1
+        firstName:
+          type: string
+          example: Bat
+        lastName:
+          type: string
+          example: Dorj
+        email:
+          type: string
+          example: bat@example.com
+    Teacher:
+      type: object
+      required: [firstName, lastName, email, departmentId]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 1
+        firstName:
+          type: string
+          example: Ulambayar
+        lastName:
+          type: string
+          example: Turtogtokh
+        email:
+          type: string
+          example: ulambayar@msue.edu.mn
+        departmentId:
+          type: integer
+          description: Багш заавал нэг тэнхимд харьяалагдана
+          example: 1
+    Department:
+      type: object
+      required: [code, name]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 1
+        code:
+          type: string
+          example: IT
+        name:
+          type: string
+          example: Informatics
+
+tags:
+  - name: Auth
+  - name: Courses
+  - name: Rooms
+  - name: Students
+  - name: Teachers
+  - name: Departments
+  - name: Public
 
 paths:
   /auth/login:
     post:
+      tags: [Auth]
       summary: Нэвтэрч JWT token авах
       requestBody:
         required: true
@@ -55,8 +147,50 @@ paths:
         '401':
           description: Нэвтрэх нэр эсвэл нууц үг буруу
 
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Шинэ хэрэглэгч бүртгүүлэх (role нь үргэлж student)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  example: student2
+                password:
+                  type: string
+                  description: Хамгийн багадаа 6 тэмдэгт
+                  example: student123
+      responses:
+        '201':
+          description: Амжилттай бүртгэгдсэн
+        '400':
+          description: username эсвэл password дутуу, эсвэл password 6-аас богино
+        '409':
+          description: Ийм username бүртгэлтэй байна
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Token-оос нэвтэрсэн хэрэглэгчийн мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Хэрэглэгчийн id, username, role
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Хэрэглэгч олдсонгүй
+
   /courses:
     get:
+      tags: [Courses]
       summary: Бүх хичээлийн жагсаалт авах
       security:
         - BearerAuth: []
@@ -81,6 +215,7 @@ paths:
         '401':
           description: Нэвтрэх шаардлагатай
     post:
+      tags: [Courses]
       summary: Шинэ хичээл нэмэх
       security:
         - BearerAuth: []
@@ -108,6 +243,7 @@ paths:
         schema:
           type: integer
     get:
+      tags: [Courses]
       summary: Нэг хичээлийн мэдээлэл авах
       security:
         - BearerAuth: []
@@ -119,6 +255,7 @@ paths:
         '404':
           description: Хичээл олдсонгүй
     put:
+      tags: [Courses]
       summary: Хичээл засах
       security:
         - BearerAuth: []
@@ -139,7 +276,33 @@ paths:
           description: Эрх хүрэхгүй
         '404':
           description: Хичээл олдсонгүй
+    patch:
+      tags: [Courses]
+      summary: Хичээлийн зарим талбарыг засах
+      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+            example:
+              credits: 4
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Хичээл олдсонгүй
     delete:
+      tags: [Courses]
       summary: Хичээл устгах
       security:
         - BearerAuth: []
@@ -152,3 +315,663 @@ paths:
           description: Эрх хүрэхгүй
         '404':
           description: Хичээл олдсонгүй
+
+  /rooms:
+    get:
+      tags: [Rooms]
+      summary: Бүх өрөөний жагсаалт авах
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: building
+          in: query
+          required: false
+          description: Байраар шүүх
+          schema:
+            type: string
+            example: "2"
+        - name: minCapacity
+          in: query
+          required: false
+          description: Хамгийн багадаа хэдэн суудалтай
+          schema:
+            type: integer
+            example: 40
+      responses:
+        '200':
+          description: Амжилттай
+        '401':
+          description: Нэвтрэх шаардлагатай
+    post:
+      tags: [Rooms]
+      summary: Шинэ өрөө нэмэх (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Room'
+            example:
+              code: "2301"
+              building: "2"
+              capacity: 40
+      responses:
+        '201':
+          description: Амжилттай нэмэгдсэн
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+
+  /rooms/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Rooms]
+      summary: Нэг өрөөний мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Өрөөний мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Өрөө олдсонгүй
+    put:
+      tags: [Rooms]
+      summary: Өрөө засах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Room'
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Өрөө олдсонгүй
+    patch:
+      tags: [Rooms]
+      summary: Өрөөний зарим талбарыг засах (зөвхөн admin)
+      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Room'
+            example:
+              capacity: 45
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Өрөө олдсонгүй
+    delete:
+      tags: [Rooms]
+      summary: Өрөө устгах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Амжилттай устгасан
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Өрөө олдсонгүй
+
+  /rooms/{id}/courses:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Rooms]
+      summary: Тухайн өрөөнд ордог хичээлүүд
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Хичээлүүдийн жагсаалт
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Өрөө олдсонгүй
+
+  /courses/{id}/teacher:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Courses]
+      summary: Хичээлийг заадаг багш
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Багшийн мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Хичээл эсвэл багш олдсонгүй
+
+  /courses/{id}/room:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Courses]
+      summary: Хичээл ордог өрөө
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Өрөөний мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Хичээл эсвэл өрөө олдсонгүй
+
+  /courses/{id}/department:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Courses]
+      summary: Хичээлийн харьяалагдах тэнхим
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Тэнхимийн мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Хичээл эсвэл тэнхим олдсонгүй
+
+  /students:
+    get:
+      tags: [Students]
+      summary: Бүх оюутны жагсаалт авах
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          required: false
+          description: Нэрээр хайх (том жижиг үсэг ялгахгүй)
+          schema:
+            type: string
+            example: bat
+      responses:
+        '200':
+          description: Амжилттай
+        '401':
+          description: Нэвтрэх шаардлагатай
+    post:
+      tags: [Students]
+      summary: Шинэ оюутан нэмэх (admin, teacher)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Student'
+            example:
+              firstName: Bold
+              lastName: Ganbayar
+              email: bold.g@example.com
+      responses:
+        '201':
+          description: Амжилттай нэмэгдсэн
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+
+  /students/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Students]
+      summary: Нэг оюутны мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Оюутны мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Оюутан олдсонгүй
+    put:
+      tags: [Students]
+      summary: Оюутныг бүхэлд нь засах (admin, teacher)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Student'
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Оюутан олдсонгүй
+    patch:
+      tags: [Students]
+      summary: Оюутны зарим талбарыг засах (admin, teacher)
+      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Student'
+            example:
+              email: newemail@university.edu
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Оюутан олдсонгүй
+    delete:
+      tags: [Students]
+      summary: Оюутан устгах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Амжилттай устгасан
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Оюутан олдсонгүй
+
+  /teachers:
+    get:
+      tags: [Teachers]
+      summary: Бүх багшийн жагсаалт авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Амжилттай
+        '401':
+          description: Нэвтрэх шаардлагатай
+    post:
+      tags: [Teachers]
+      summary: Шинэ багш нэмэх (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+            example:
+              firstName: Bat
+              lastName: Erdene
+              email: bat.erdene@msue.edu.mn
+              departmentId: 1
+      responses:
+        '201':
+          description: Амжилттай нэмэгдсэн
+        '400':
+          description: Өгөгдөл буруу эсвэл departmentId-тай тэнхим байхгүй
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+
+  /teachers/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Teachers]
+      summary: Нэг багшийн мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Багшийн мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Багш олдсонгүй
+    put:
+      tags: [Teachers]
+      summary: Багшийг бүхэлд нь засах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Багш олдсонгүй
+    patch:
+      tags: [Teachers]
+      summary: Багшийн зарим талбарыг засах (зөвхөн admin)
+      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Teacher'
+            example:
+              email: new.teacher@msue.edu.mn
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Багш олдсонгүй
+    delete:
+      tags: [Teachers]
+      summary: Багш устгах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Амжилттай устгасан
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Багш олдсонгүй
+
+  /teachers/{id}/courses:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Teachers]
+      summary: Багшийн заадаг хичээлүүд
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Хичээлүүдийн жагсаалт
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Багш олдсонгүй
+
+  /departments:
+    get:
+      tags: [Departments]
+      summary: Бүх тэнхимийн жагсаалт авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Амжилттай
+        '401':
+          description: Нэвтрэх шаардлагатай
+    post:
+      tags: [Departments]
+      summary: Шинэ тэнхим нэмэх (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+            example:
+              code: PH
+              name: Physics
+      responses:
+        '201':
+          description: Амжилттай нэмэгдсэн
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+
+  /departments/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Departments]
+      summary: Нэг тэнхимийн мэдээлэл авах
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Тэнхимийн мэдээлэл
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Тэнхим олдсонгүй
+    put:
+      tags: [Departments]
+      summary: Тэнхимийг бүхэлд нь засах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Тэнхим олдсонгүй
+    patch:
+      tags: [Departments]
+      summary: Тэнхимийн зарим талбарыг засах (зөвхөн admin)
+      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Department'
+            example:
+              name: Information Technology
+      responses:
+        '200':
+          description: Амжилттай засагдсан
+        '400':
+          description: Өгөгдөл буруу
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Тэнхим олдсонгүй
+    delete:
+      tags: [Departments]
+      summary: Тэнхим устгах (зөвхөн admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Амжилттай устгасан
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй
+        '404':
+          description: Тэнхим олдсонгүй
+
+  /departments/{id}/teachers:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Departments]
+      summary: Тэнхимийн багш нар
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Багш нарын жагсаалт
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Тэнхим олдсонгүй
+
+  /departments/{id}/courses:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Departments]
+      summary: Тэнхимийн хичээлүүд
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Хичээлүүдийн жагсаалт
+        '401':
+          description: Нэвтрэх шаардлагатай
+        '404':
+          description: Тэнхим олдсонгүй
+
+  /public/courses:
+    get:
+      tags: [Public]
+      summary: Хичээлийн жагсаалт (нэвтрэлтгүй, frontend-ийн SSR/SSG хуудсанд)
+      parameters:
+        - name: credits
+          in: query
+          required: false
+          schema:
+            type: integer
+            example: 3
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+            example: M.SW322
+      responses:
+        '200':
+          description: Амжилттай
+
+  /public/departments:
+    get:
+      tags: [Public]
+      summary: Тэнхимийн жагсаалт (нэвтрэлтгүй)
+      responses:
+        '200':
+          description: Амжилттай
