@@ -1,6 +1,6 @@
 "use client";
-// CSR (Client-Side Rendering): сервер хоосон хуудас (loading) илгээнэ.
-// Браузер JavaScript-ээ ачаалсны дараа useEffect дотор API-аас өгөгдөл татаж render хийнэ.
+// CSR (client-side rendering): server hooson huudas (loading) ilgeene
+// browser javascript-ee achaalsnii daraa useEffect dotor API-aas ugugdul tatj render hiine
 
 import { useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
@@ -26,7 +26,7 @@ export default function CoursesClientPage() {
         setError(err.message);
         setStatus("error");
       });
-  }, []); // [] → зөвхөн анх нэг удаа ажиллана
+  }, []); // [] -> zuvhun anh neg udaa ajillana
 
   return (
     <>

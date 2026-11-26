@@ -9,15 +9,15 @@ const service = createCrudService({
     firstName: { type: 'string' },
     lastName: { type: 'string' },
     email: { type: 'string' },
-    departmentId: { type: 'id' }, // багш заавал нэг тэнхимд харьяалагдана
+    departmentId: { type: 'id' }, // bagsh zaaval neg tenhimd hariyalagdana
   },
-  // POST/PUT/PATCH үед departmentId нь байгаа тэнхим мөн эсэхийг шалгана
+  // POST/PUT/PATCH uyd departmentId n baigaa tenhim mun esehiig shalgana
   checkReferences(data) {
     assertExists(departmentRepository, data.departmentId, 'Department');
   },
 });
 
-// /teachers/:id/courses: тухайн багшийн заадаг хичээлүүд
+// /teachers/:id/courses: ter bagshiin zaadag hicheeluud
 service.getCourses = (id) => {
   const teacher = service.getById(id);
   return courseRepository.findAll().filter((c) => c.teacherId === teacher.id);

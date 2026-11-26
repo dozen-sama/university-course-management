@@ -1,5 +1,5 @@
 "use client";
-// Client Component: Context-оос хэрэглэгч авах, Logout товч дарах зэрэг интерактив үйлдэлтэй
+// client component: context-oos hereglegch avah, logout tovch darah zereg interactive uildeltei
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/UserContext";
@@ -12,7 +12,7 @@ export default function Header() {
 
   function handleLogout() {
     clearToken();
-    setUser(null); // Context шинэчлэгдэхэд Header, Dashboard зэрэг бүх хэрэглэгч автоматаар дахин render хийгдэнэ
+    setUser(null); // context shinechlegdehed Header, Dashboard zereg buh hereglegch avtomataar dahin render hiigdene
     router.push("/login");
   }
 

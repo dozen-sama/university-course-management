@@ -1,10 +1,10 @@
 "use client";
-// Хайлт (useState), шүүлт (useMemo), handler (useCallback), memo-той CourseItem.
+// hailt (useState), shuult (useMemo), handler (useCallback), memo-toi CourseItem
 import { useCallback, useMemo, useState } from "react";
 import CourseItem from "./CourseItem";
 import SearchBox from "./SearchBox";
 
-// Нэр эсвэл кодоор, том жижиг үсэг ялгахгүй шүүнэ
+// ner esvel kodoor, tom jijig useg ylgahgui shuune
 function filterCourses(courses, query) {
   console.log("Filter ran:", JSON.stringify(query));
   const q = query.trim().toLowerCase();
@@ -15,14 +15,14 @@ function filterCourses(courses, query) {
 export default function CourseSearch({ courses }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(null);
-  const [counter, setCounter] = useState(0); // хайлттай холбоогүй state: memo-гийн туршилтад
+  const [counter, setCounter] = useState(0); // hailttai holbogui state: memo-giin turshiltad
 
-  // useMemo: courses эсвэл query өөрчлөгдсөн үед л дахин шүүнэ.
-  // Counter дарахад шүүлт дахин хийгдэхгүй.
+  // useMemo: courses esvel query uurchlugdsun uyd l dahin shuune
+  // counter darahad shuult dahin hiigdehgui
   const filtered = useMemo(() => filterCourses(courses, query), [courses, query]);
 
-  // useCallback: render бүрт шинэ функц үүсгэхгүй, нэг л функцийг хадгална.
-  // Шинэ функц бол memo(CourseItem) "props өөрчлөгдсөн" гэж үзээд дахин render хийнэ.
+  // useCallback: render bolgond shine function uusgehgui, neg l function-iig hadgalna
+  // shine function bol memo(CourseItem) "props uurchlugdsun" gej uzeed dahin render hiine
   const handleSelect = useCallback((id) => setSelectedId(id), []);
 
   const clear = useCallback(() => setQuery(""), []);

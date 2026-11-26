@@ -1,8 +1,8 @@
-// /reports: Server Component. Тайлангийн хэсгүүд нь Client Component.
-// Report компонентыг хоёр өөр аргаар lazy load хийсэн (хоёрыг нэг компонентод холиогүй):
+// /reports: server component. tailangiin hesguud n client component
+// Report component-iig hoyr uur argaar lazy load hiisen (hoyriig neg component-d holioogui):
 //   ReportPanel        → React.lazy + Suspense
 //   DynamicReportPanel → next/dynamic
-// (Хувилбар A буюу `variant-a` branch-д EagerReportPanel-аар энгийн import хийсэн.)
+// (huvilbar A buyu `variant-a` branch-d EagerReportPanel-aar engiin import hiisen)
 import DynamicReportPanel from "@/components/DynamicReportPanel";
 import ReportPanel from "@/components/ReportPanel";
 

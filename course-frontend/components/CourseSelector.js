@@ -1,6 +1,6 @@
 "use client";
-// Dropdown-оос хичээл сонгоход дэлгэрэнгүйг API-аас татна.
-// Loading / Success / Error гэсэн 3 төлөвийг useState-ээр удирдана.
+// dropdown-oos hicheel songohod delgerenguig API-aas tatna
+// loading / success / error gesen 3 tuluviig useState-eer udirdana
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 
@@ -10,11 +10,11 @@ export default function CourseSelector({ courses }) {
   const [details, setDetails] = useState(null);
   const [error, setError] = useState("");
 
-  // selectedId өөрчлөгдөх бүрт ажиллана. Dependency массивт [selectedId]-г заавал бичнэ,
-  // эс бөгөөс шинэ сонголтод дахин ажиллахгүй (эсвэл [] гүй бол render бүрт ажиллаж хязгааргүй давталт үүснэ).
+  // selectedId uurchlugduh bolgond ajillana. dependency massivt [selectedId]-g zaaval bichne,
+  // ugui bol shine songoltod dahin ajillahgui (esvel [] baihgui bol render bolgond ajillaj hyazgaargui davtalt uusne)
   useEffect(() => {
     if (!selectedId) return;
-    let cancelled = false; // хэрэглэгч хурдан өөр хичээл сонговол хуучин хариуг үл тооно
+    let cancelled = false; // hereglegch hurdan uur hicheel songovol huuchin hariug ul toono
 
     async function load() {
       setStatus("loading");

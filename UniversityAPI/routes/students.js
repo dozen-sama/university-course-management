@@ -1,10 +1,30 @@
-// /students
+// /students. buh zamd token shaardlagatai
 const express = require('express');
-const addCrudRoutes = require('./crudRoutes');
-const controller = require('../controllers/studentController');
+const { authenticateToken } = require('../middleware/auth');
+const { authorizeRoles } = require('../middleware/authorize');
+const validateStudent = require('../middleware/validateStudent');
+const {
+    getAllStudents, getStudentById, createStudent, updateStudent, deleteStudent
+} = require('../controllers/studentController');
 
 const router = express.Router();
-// Оюутан бүртгэх, засах: admin, teacher. Устгах: зөвхөн admin
-addCrudRoutes(router, controller, { canWrite: ['admin', 'teacher'], canDelete: ['admin'] });
+
+// harah, nemeh, zasah: admin, teacher. ustgah: zuvhun admin
+router.get('/', authenticateToken,
+    authorizeRoles('admin', 'teacher'), getAllStudents);
+
+router.get('/:id', authenticateToken,
+    authorizeRoles('admin', 'teacher'), getStudentById);
+
+router.post('/', authenticateToken,
+    authorizeRoles('admin', 'teacher'),
+    validateStudent, createStudent);
+
+router.put('/:id', authenticateToken,
+    authorizeRoles('admin', 'teacher'),
+    validateStudent, updateStudent);
+
+router.delete('/:id', authenticateToken,
+    authorizeRoles('admin'), deleteStudent);
 
 module.exports = router;

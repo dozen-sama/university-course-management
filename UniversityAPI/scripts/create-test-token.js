@@ -1,6 +1,6 @@
-// Хугацаа нь удахгүй дуусах token үүсгэж, "хугацаа дууссан token → 401" тестийг хийхэд хэрэглэнэ.
-// Хэрэглээ: node scripts/create-test-token.js            (5 секунд)
-//           node scripts/create-test-token.js 10s admin  (10 секунд, admin эрхтэй)
+// udahgui duusah token uusgeed "hugatsaa duussan token -> 401" testend hereglene
+// hereglee: node scripts/create-test-token.js            (5 second)
+//          node scripts/create-test-token.js 10s admin  (10 second, admin erhtei)
 require('dotenv').config({ quiet: true });
 const jwt = require('jsonwebtoken');
 

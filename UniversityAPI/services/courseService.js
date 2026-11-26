@@ -10,12 +10,12 @@ const service = createCrudService({
     code: { type: 'string' },
     name: { type: 'string' },
     credits: { type: 'positiveInt' },
-    // Холбоосын талбарууд: заавал биш, гэхдээ ирвэл тухайн id байх ёстой
+    // holboosnii talbaruud: zaaval bish, gehdee irvel ter id baih ystoi
     departmentId: { type: 'id', optional: true },
     teacherId: { type: 'id', optional: true },
     roomId: { type: 'id', optional: true },
   },
-  // ?credits=3, ?code=M.SW322 (query утга текстээр ирдэг тул Number() болгоно)
+  // ?credits=3, ?code=M.SW322 (query text-eer irdeg tul Number() bolgono)
   filter(items, { credits, code }) {
     let result = items;
     if (credits !== undefined) result = result.filter((c) => c.credits === Number(credits));
@@ -29,8 +29,8 @@ const service = createCrudService({
   },
 });
 
-// Course-ийн холбоосыг дагаж тухайн объектыг олно.
-// Жишээ нь /courses/1/teacher → course.teacherId → teacher
+// course-iin holboosiig dagaj ter objectiig olno
+// jishee n /courses/1/teacher -> course.teacherId -> teacher
 function getLinked(courseId, field, repository, notFoundMessage) {
   const course = service.getById(courseId);
   const linked = course[field] ? repository.findById(course[field]) : undefined;

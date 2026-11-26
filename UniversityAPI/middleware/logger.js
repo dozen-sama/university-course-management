@@ -1,9 +1,9 @@
-// Хүсэлт бүрийг терминалд бичнэ: огноо, method, URL, status, хугацаа
+// huselt bolgoniig terminald bichne: ognoo, method, URL, status, hugatsaa
 function logger(req, res, next) {
-  const startedAt = Date.now(); // хүсэлт ирсэн мөч
+  const startedAt = Date.now(); // huselt irsen mush
 
-  // "finish" event нь хариу (response) явсны дараа ажиллана,
-  // тэр үед л statusCode тодорхой болно
+  // "finish" event n hariu yavsnii daraa ajillana,
+  // ter uyd l statusCode todorhoi bolno
   res.on('finish', () => {
     const elapsed = Date.now() - startedAt;
     console.log(
@@ -12,7 +12,7 @@ function logger(req, res, next) {
     );
   });
 
-  next(); // дараагийн middleware руу дамжуулна
+  next(); // daraagiin middleware ruu damjuulna
 }
 
 module.exports = logger;

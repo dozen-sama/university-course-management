@@ -1,7 +1,7 @@
-// Server Component: өгөгдлийг серверт аваад бэлэн HTML болгон илгээнэ.
-// Интерактив зүйлгүй (товч, state байхгүй) тул "use client" хэрэггүй. Браузерт JS илгээгдэхгүй.
+// server component: ugugdliig server deer avaad belen HTML bolgon ilgeene
+// interactive zuilgui (tovch, state baihgui) tul "use client" hereggui. browser-t JS ilgeegdehgui
 export default function CourseList({ courses, departments }) {
-  // departmentId → тэнхимийн нэр гэсэн хүснэгт
+  // departmentId -> tenhimiin ner gesen husnegt
   const departmentNames = Object.fromEntries(departments.map((d) => [d.id, d.name]));
 
   return (

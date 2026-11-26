@@ -1,15 +1,15 @@
-// SSR (Server-Side Rendering): хүсэлт ирэх БҮРТ сервер API-аас өгөгдөл татаж,
-// бэлэн HTML үүсгээд браузерт илгээнэ. "use client" байхгүй тул Server Component.
+// SSR (server-side rendering): huselt ireh BOLGOND server API-aas ugugdul tatj,
+// belen HTML uusgeed browser-t ilgeene. "use client" baihgui tul server component
 
-// Энэ хуудсыг build үед урьдчилан үүсгэхгүй, хүсэлт бүрт шинээр render хий
+// ene huudsiig build uyd urid n uusgehgui, huselt bolgond shineer render hiine
 export const dynamic = "force-dynamic";
 
 export default async function CoursesServerPage() {
   let courses = [];
   let error = "";
   try {
-    // API_URL нь NEXT_PUBLIC_ биш тул зөвхөн серверт харагдана.
-    // cache: "no-store" → fetch-ийн хариуг кэшлэхгүй, үргэлж шинэ өгөгдөл
+    // API_URL n NEXT_PUBLIC_ bish tul zuvhun server-t haragdana
+    // cache: "no-store" -> fetch-iin hariug cache-lehgui, urgelj shine ugugdul
     const res = await fetch(`${process.env.API_URL}/public/courses`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     courses = await res.json();

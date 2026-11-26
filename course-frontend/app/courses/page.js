@@ -1,4 +1,4 @@
-// /courses: Server Component. Өгөгдлийг серверт татаж, интерактив хэсгийг Client Component-д дамжуулна.
+// /courses: server component. ugugdliig server deer tataad, interactive hesgiig client component-d damjuulna
 import CourseBanner from "@/components/CourseBanner";
 import CourseList from "@/components/CourseList";
 import CourseSearch from "@/components/CourseSearch";
@@ -6,15 +6,15 @@ import CourseSelector from "@/components/CourseSelector";
 
 const API_URL = process.env.API_URL;
 
-// Хичээл байнга нэмэгдэж, засагддаг тул кэшлэхгүй: хүсэлт бүрт шинээр татна
+// hicheel baing nemegdej, zasagddag tul cache-lehgui: huselt bolgond shineer tatna
 async function getCourses() {
   const res = await fetch(`${API_URL}/public/courses`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Courses: HTTP ${res.status}`);
   return res.json();
 }
 
-// Тэнхимийн жагсаалт ховор өөрчлөгддөг тул 60 секунд кэшлэнэ.
-// 60 секундын дотор хэдэн ч хүсэлт ирсэн API-г дахин дуудахгүй, кэшээс өгнө.
+// tenhimiin jagsaalt hovor uurchlugddug tul 60 second cache-lene
+// 60 second dotor heden ch huselt irsen API-g dahin duudahgui, cache-ees ugnu
 async function getDepartments() {
   const res = await fetch(`${API_URL}/public/departments`, { next: { revalidate: 60 } });
   if (!res.ok) throw new Error(`Departments: HTTP ${res.status}`);
@@ -26,7 +26,7 @@ export default async function CoursesPage() {
   let departments = [];
   let error = "";
   try {
-    // Хоёр хүсэлтийг зэрэг илгээнэ (нэгийг нь дуустал нөгөөг нь хүлээхгүй)
+    // hoyr huseltiig zereg ilgeene (negiig n duustal nuguug n huleehgui)
     [courses, departments] = await Promise.all([getCourses(), getDepartments()]);
   } catch (err) {
     error = err.message;

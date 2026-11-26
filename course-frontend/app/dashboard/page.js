@@ -1,4 +1,4 @@
-"use client"; // token нь localStorage-д байдаг тул энэ хуудас браузерт ажиллах ёстой
+"use client"; // token n localStorage-d baidag tul ene huudas browser-t ajillah ystoi
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -9,32 +9,32 @@ import { apiFetch, clearToken } from "@/lib/api";
 
 const EMPTY_FORM = { code: "", name: "", credits: "3", departmentId: "", teacherId: "", roomId: "" };
 
-// Сонгогдоогүй select-ийн утга "" байдаг. API-д null эсвэл тоогоор илгээнэ.
+// songogdoogui select-iin utga "" baidag. API-d null esvel toogoor ilgeene
 function toId(value) {
   return value === "" ? null : Number(value);
 }
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, setUser, loading: userLoading } = useUser(); // Лаб 5–6: хэрэглэгчийг Context-оос авна
+  const { user, setUser, loading: userLoading } = useUser(); // lab 5-6: hereglegchiig context-oos avna
   const [courses, setCourses] = useState([]);
   const [options, setOptions] = useState({ departments: [], teachers: [], rooms: [] });
-  const [selected, setSelected] = useState(null); // дэлгэрэнгүй харж буй course
-  const [form, setForm] = useState(null); // null: form хаалттай, { id?: ... }: нэмэх/засах
+  const [selected, setSelected] = useState(null); // delgerengui harj bui course
+  const [form, setForm] = useState(null); // null: form haaltai, { id?: ... }: nemeh/zasah
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const [directResult, setDirectResult] = useState(""); // 403 туршилтын үр дүн
+  const [directResult, setDirectResult] = useState(""); // 403 turshiltiin ur dun
 
-  // Role-оос хамаарах эрх (backend-ийн бодлоготой ижил). Товчнууд нь CourseActions дотор.
+  // role-oos hamaarah erh (backend-iin bodlogotoi ijil). tovchnuud n CourseActions dotor
   const canWrite = userCanWrite(user);
 
   async function loadCourses() {
     setCourses(await apiFetch("/courses"));
   }
 
-  // Context хэрэглэгчийг сэргээж дуусмагц жагсаалтыг татна. Нэвтрээгүй бол /login руу.
+  // context hereglegchiig sergeej duusmagts jagsaaltiig tatna. nevtreegui bol /login ruu
   useEffect(() => {
     if (userLoading) return;
     if (!user) {
@@ -53,7 +53,7 @@ export default function DashboardPage() {
         setOptions({ departments, teachers, rooms });
       } catch (err) {
         if (err.status === 401) {
-          // token хүчингүй эсвэл хугацаа нь дууссан → дахин нэвтрэх
+          // token huchingui esvel hugatsaa n duussan -> dahin nevtreh
           clearToken();
           setUser(null);
           router.replace("/login");
@@ -68,8 +68,8 @@ export default function DashboardPage() {
 
   async function showDetails(course) {
     setError("");
-    // Relationship endpoint-уудаас багш, өрөө, тэнхимийг татна.
-    // allSettled: нэг нь 404 буцаасан ч (жишээ нь багш оноогоогүй) бусад нь харагдана.
+    // relationship endpoint-uudaas bagsh, uruu, tenhimiig tatna
+    // allSettled: neg n 404 butsaasan ch (jishee n bagsh onoogoogui) busad n haragdana
     const [teacher, room, department] = await Promise.allSettled([
       apiFetch(`/courses/${course.id}/teacher`),
       apiFetch(`/courses/${course.id}/room`),
@@ -136,12 +136,12 @@ export default function DashboardPage() {
       if (selected?.id === course.id) setSelected(null);
       await loadCourses();
     } catch (err) {
-      setError(err.message); // жишээ нь 403 "Permission denied"
+      setError(err.message); // jishee n 403 "Permission denied"
     }
   }
 
-  // Role-оос үл хамааран DELETE хүсэлтийг шууд илгээнэ.
-  // student эрхээр дарахад UI товч нуугдсан ч backend өөрөө 403 буцаадгийг батална.
+  // role-oos ul hamaaran DELETE huseltiig shuud ilgeene
+  // student erheer darahad UI tovch nuugdsan ch backend uuruu 403 butsaadgiig batalna
   async function sendDirectDelete() {
     setDirectResult("");
     try {

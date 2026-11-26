@@ -1,6 +1,6 @@
 "use client";
-// Хувилбар A (`variant-a` branch-д ашиглана): Report-ийг энгийн import-оор шууд ачаална.
-// Хуудас нээгдэхэд Report-ийн JS анхны bundle-д орж, хэрэглэгч тайлан хараагүй ч татагдана.
+// huvilbar A (`variant-a` branch-d ashiglana): Report-iig engiin import-oor shuud achaalna
+// huudas neegdehed Report-iin JS anhnii bundle-d orj, hereglegch tailan haraagui ch tatagdana
 import Report from "./Report";
 
 export default function EagerReportPanel() {

@@ -1,11 +1,11 @@
 "use client";
-// next/dynamic: Next.js-ийн lazy loading (дотроо React.lazy + Suspense ашигладаг).
-// Нэмэлт боломж: loading компонентыг шууд зааж, ssr: false-ээр серверт render хийхгүй байлгаж болно.
+// next/dynamic: next.js-iin lazy loading (dotroo React.lazy + Suspense ashigladag)
+// nemelt n loading component-iig shuud zaaj, ssr: false-eer server deer render hiihgui baij bolno
 import dynamic from "next/dynamic";
 import { useState } from "react";
 
 const Report = dynamic(() => import("./Report"), {
-  ssr: false, // Report нь localStorage-ийн token хэрэглэдэг тул зөвхөн браузерт render хийнэ
+  ssr: false, // Report n localStorage-iin token heregledeg tul zuvhun browser-t render hiine
   loading: () => <p>Тайлангийн компонентыг ачаалж байна (next/dynamic)...</p>,
 });
 

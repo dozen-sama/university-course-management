@@ -1,7 +1,7 @@
 "use client";
-// Тайлан: тоонуудыг API-аас бодитоор татаж тооцоолно.
-// Энэ компонентыг ReportPanel (React.lazy) ба DynamicReportPanel (next/dynamic) хоёр
-// тус тусдаа "хэрэгтэй үед нь" ачаалдаг тул хуудасны анхны JS-д ордоггүй.
+// tailan: toonuudiig API-aas boditoor tatj tootsoolno
+// ene component-iig ReportPanel (React.lazy) ba DynamicReportPanel (next/dynamic) hoyr
+// tus tusdaa "heregtei uyd n" achaaldag tul huudasnii anhnii JS-d orodoggui
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 
@@ -12,7 +12,8 @@ export default function Report() {
 
   useEffect(() => {
     Promise.all([
-      apiFetch("/students"),
+      // lab 8: students { success, data } butsaana. student role 403 avdag tul null bolgood busad tailan haragdana
+      apiFetch("/students").then((res) => res.data).catch(() => null),
       apiFetch("/courses"),
       apiFetch("/teachers"),
       apiFetch("/departments"),
@@ -36,7 +37,7 @@ export default function Report() {
   const totalCapacity = rooms.reduce((sum, r) => sum + r.capacity, 0);
   const avgCapacity = rooms.length ? (totalCapacity / rooms.length).toFixed(1) : 0;
 
-  // Тэнхим бүрийн хичээл, багшийн тоо
+  // tenhim bolgonii hicheel, bagshiin too
   const byDepartment = departments.map((d) => ({
     name: d.name,
     courses: courses.filter((c) => c.departmentId === d.id).length,
@@ -47,7 +48,7 @@ export default function Report() {
   return (
     <div>
       <div className="stats">
-        <Stat label="Оюутан" value={students.length} />
+        <Stat label="Оюутан" value={students ? students.length : "—"} />
         <Stat label="Хичээл" value={courses.length} />
         <Stat label="Багш" value={teachers.length} />
         <Stat label="Тэнхим" value={departments.length} />

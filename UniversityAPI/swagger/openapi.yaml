@@ -60,12 +60,16 @@ components:
           example: 35
     Student:
       type: object
-      required: [firstName, lastName, email]
+      required: [code, firstName, lastName, email]
       properties:
         id:
           type: integer
           readOnly: true
+          description: Сервер үүсгэнэ (хамгийн их id + 1)
           example: 1
+        code:
+          type: string
+          example: ST2025001
         firstName:
           type: string
           example: Bat
@@ -75,6 +79,14 @@ components:
         email:
           type: string
           example: bat@example.com
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
     Teacher:
       type: object
       required: [firstName, lastName, email, departmentId]
@@ -531,25 +543,55 @@ paths:
   /students:
     get:
       tags: [Students]
-      summary: Бүх оюутны жагсаалт авах
+      summary: Бүх оюутны жагсаалт авах (admin, teacher)
+      description: MongoDB-ийн students collection-оос id-аар эрэмбэлж буцаана. page, limit ирвэл хуудаслаж, pagination мэдээлэл нэмнэ
       security:
         - BearerAuth: []
       parameters:
         - name: search
           in: query
           required: false
-          description: Нэрээр хайх (том жижиг үсэг ялгахгүй)
+          description: firstName, lastName, code талбарт хайна (том жижиг үсэг ялгахгүй). Жишээ нь бат, ST2026
           schema:
             type: string
-            example: bat
+        - name: page
+          in: query
+          required: false
+          description: Хуудасны дугаар (1-ээс эхэлнэ)
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          required: false
+          description: Нэг хуудсанд хэдэн оюутан (1-100, page ирээд limit ирээгүй бол 5)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
       responses:
         '200':
           description: Амжилттай
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: 1
+                    code: ST2025001
+                    firstName: Bat
+                    lastName: Dorj
+                    email: bat@example.com
         '401':
           description: Нэвтрэх шаардлагатай
+        '400':
+          description: page, limit буруу
+        '403':
+          description: Эрх хүрэхгүй (student)
     post:
       tags: [Students]
       summary: Шинэ оюутан нэмэх (admin, teacher)
+      description: id илгээхгүй. Сервер хамгийн их id дээр 1 нэмж үүсгэнэ
       security:
         - BearerAuth: []
       requestBody:
@@ -559,18 +601,37 @@ paths:
             schema:
               $ref: '#/components/schemas/Student'
             example:
-              firstName: Bold
-              lastName: Ganbayar
-              email: bold.g@example.com
+              code: ST2026099
+              firstName: Номин
+              lastName: Бат
+              email: nomin99@example.com
       responses:
         '201':
           description: Амжилттай нэмэгдсэн
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 23
+                  code: ST2026099
+                  firstName: Номин
+                  lastName: Бат
+                  email: nomin99@example.com
         '400':
-          description: Өгөгдөл буруу
+          description: Өгөгдөл буруу (validateStudent)
         '401':
           description: Нэвтрэх шаардлагатай
         '403':
           description: Эрх хүрэхгүй
+        '409':
+          description: code эсвэл email давхардсан (MongoDB E11000)
+          content:
+            application/json:
+              example:
+                success: false
+                message: email давхардсан байна
+                field: email
 
   /students/{id}:
     parameters:
@@ -581,42 +642,33 @@ paths:
           type: integer
     get:
       tags: [Students]
-      summary: Нэг оюутны мэдээлэл авах
+      summary: Нэг оюутны мэдээлэл авах (admin, teacher)
       security:
         - BearerAuth: []
       responses:
         '200':
           description: Оюутны мэдээлэл
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  id: 1
+                  code: ST2025001
+                  firstName: Bat
+                  lastName: Dorj
+                  email: bat@example.com
+        '400':
+          description: ID эерэг бүхэл тоо биш
         '401':
           description: Нэвтрэх шаардлагатай
+        '403':
+          description: Эрх хүрэхгүй (student)
         '404':
           description: Оюутан олдсонгүй
     put:
       tags: [Students]
-      summary: Оюутныг бүхэлд нь засах (admin, teacher)
-      security:
-        - BearerAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Student'
-      responses:
-        '200':
-          description: Амжилттай засагдсан
-        '400':
-          description: Өгөгдөл буруу
-        '401':
-          description: Нэвтрэх шаардлагатай
-        '403':
-          description: Эрх хүрэхгүй
-        '404':
-          description: Оюутан олдсонгүй
-    patch:
-      tags: [Students]
-      summary: Оюутны зарим талбарыг засах (admin, teacher)
-      description: Зөвхөн өөрчлөх талбаруудаа илгээнэ. Бусад талбар хэвээр үлдэнэ
+      summary: Оюутныг засах (admin, teacher)
       security:
         - BearerAuth: []
       requestBody:
@@ -626,30 +678,48 @@ paths:
             schema:
               $ref: '#/components/schemas/Student'
             example:
-              email: newemail@university.edu
+              code: ST2025001
+              firstName: Bat
+              lastName: Dorj
+              email: bat.new@example.com
       responses:
         '200':
           description: Амжилттай засагдсан
         '400':
-          description: Өгөгдөл буруу
+          description: Өгөгдөл буруу эсвэл ID буруу
         '401':
           description: Нэвтрэх шаардлагатай
         '403':
           description: Эрх хүрэхгүй
         '404':
           description: Оюутан олдсонгүй
+        '409':
+          description: code эсвэл email давхардсан (MongoDB E11000)
+          content:
+            application/json:
+              example:
+                success: false
+                message: email давхардсан байна
+                field: email
     delete:
       tags: [Students]
       summary: Оюутан устгах (зөвхөн admin)
       security:
         - BearerAuth: []
       responses:
-        '204':
+        '200':
           description: Амжилттай устгасан
+          content:
+            application/json:
+              example:
+                success: true
+                message: Оюутан устгагдлаа
+        '400':
+          description: ID эерэг бүхэл тоо биш
         '401':
           description: Нэвтрэх шаардлагатай
         '403':
-          description: Эрх хүрэхгүй
+          description: Эрх хүрэхгүй (teacher, student)
         '404':
           description: Оюутан олдсонгүй
 

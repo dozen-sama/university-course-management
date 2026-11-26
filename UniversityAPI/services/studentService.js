@@ -9,7 +9,7 @@ module.exports = createCrudService({
     lastName: { type: 'string' },
     email: { type: 'string' },
   },
-  // ?search=bat: firstName дээр том жижиг үсэг ялгахгүй хайна
+  // ?search=bat: firstName deer tom jijig useg ylgahgui haina
   filter(items, { search }) {
     if (!search) return items;
     return items.filter((s) => s.firstName.toLowerCase().includes(search.toLowerCase()));

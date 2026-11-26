@@ -18,7 +18,7 @@ const service = createCrudService({
   },
 });
 
-// /rooms/:id/courses: тухайн өрөөнд ордог хичээлүүд
+// /rooms/:id/courses: ter uruund ordog hicheeluud
 service.getCourses = (id) => {
   const room = service.getById(id);
   return courseRepository.findAll().filter((c) => c.roomId === room.id);

@@ -4,10 +4,10 @@ const addCrudRoutes = require('./crudRoutes');
 const controller = require('../controllers/departmentController');
 
 const router = express.Router();
-// Department нэмэх, засах, устгах: зөвхөн admin
+// department nemeh, zasah, ustgah: zuvhun admin
 addCrudRoutes(router, controller, { canWrite: ['admin'], canDelete: ['admin'] });
 
-// Relationship: тэнхимийн багш нар, хичээлүүд
+// relationship: tenhimiin bagsh nar, hicheeluud
 router.get('/:id/teachers', controller.getTeachers);
 router.get('/:id/courses', controller.getCourses);
 

@@ -1,14 +1,14 @@
-// Service давхарга: бизнесийн логик (шалгалт, 404, холбоос шалгах).
-// HTTP-ийн req/res-ийг огт мэдэхгүй. Алдааг HttpError шидэж мэдэгдэнэ.
+// service davharga: business logic (shalgalt, 404, holboos shalgah)
+// http-iin req/res-iig medehgui. aldaag HttpError shidej medegdene
 const HttpError = require('../utils/HttpError');
 const validate = require('../utils/validate');
 
-// Бүх resource-д давтагддаг CRUD логикийг нэг дор бичсэн.
-//   repository      : өгөгдөлтэй ажиллах объект
-//   rules           : талбаруудын шалгах дүрэм (utils/validate.js-ийг үз)
-//   notFoundMessage : 404 үед буцаах мессеж, жишээ нь 'Student not found'
-//   filter          : query parameter-ээр шүүх функц (заавал биш)
-//   checkReferences : departmentId гэх мэт холбоос байгаа эсэхийг шалгах функц (заавал биш)
+// buh resource-d davtagddag CRUD logic-iig neg dor bichsen
+//   repository      : ugugdultei ajillah object
+//   rules           : talbaruudiig shalgah durem (utils/validate.js-iig uz)
+//   notFoundMessage : 404 uyd butsaah message, jishee n 'Student not found'
+//   filter          : query parameter-eer shuuh function (zaaval bish)
+//   checkReferences : departmentId geh met holboos baigaa esehiig shalgah function (zaaval bish)
 function createCrudService({ repository, rules, notFoundMessage, filter, checkReferences }) {
   function getById(id) {
     const item = repository.findById(Number(id));
@@ -31,7 +31,7 @@ function createCrudService({ repository, rules, notFoundMessage, filter, checkRe
     },
 
     replace(id, body) {
-      const existing = getById(id); // эхлээд байгаа эсэхийг шалгана: байхгүй бол 404
+      const existing = getById(id); // ehleed baigaa esehiig shalgana: baihgui bol 404
       const data = validate(body, rules);
       if (checkReferences) checkReferences(data);
       return repository.replace(existing.id, data);

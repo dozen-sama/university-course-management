@@ -4,10 +4,10 @@ const addCrudRoutes = require('./crudRoutes');
 const controller = require('../controllers/roomController');
 
 const router = express.Router();
-// Өрөө нэмэх, засах, устгах: зөвхөн admin
+// uruu nemeh, zasah, ustgah: zuvhun admin
 addCrudRoutes(router, controller, { canWrite: ['admin'], canDelete: ['admin'] });
 
-// Relationship: өрөөнд ордог хичээлүүд
+// relationship: uruund ordog hicheeluud
 router.get('/:id/courses', controller.getCourses);
 
 module.exports = router;

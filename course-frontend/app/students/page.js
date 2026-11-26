@@ -1,11 +1,11 @@
 "use client";
-// /students: token шаардлагатай тул Client Component (token нь localStorage-д).
+// /students: token heregtei tul client component (token n localStorage-d)
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useUser } from "@/context/UserContext";
 import { apiFetch } from "@/lib/api";
 
-// StudentDetails-ийг оюутан сонгох хүртэл ачаалахгүй
+// StudentDetails-iig oyutan songoh hurtel achaalahgui
 const StudentDetails = dynamic(() => import("@/components/StudentDetails"), {
   loading: () => <p>Ачаалж байна...</p>,
 });
@@ -17,19 +17,19 @@ export default function StudentsPage() {
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
 
-  // user өөрчлөгдөх бүрт (нэвтрэх, гарах) жагсаалтыг дахин татна
+  // user uurchlugduh bolgond (nevtreh, garah) jagsaaltiig dahin tatna
   useEffect(() => {
-    if (!user) return; // нэвтрээгүй эсвэл Context хэрэглэгчийг сэргээж дуусаагүй
+    if (!user) return; // nevtreegui esvel context hereglegchiig sergeej duusaagui
     apiFetch("/students")
       .then((data) => {
-        setStudents(data);
+        setStudents(data.data); // lab 8: backend { success, data } helbereer butsaana
         setStatus("success");
       })
       .catch((err) => {
         setError(err.message);
         setStatus("error");
       });
-  }, [user]); // зөвхөн хэрэглэгч солигдоход дахин татна
+  }, [user]); // zuvhun hereglegch soligdohod dahin tatna
 
   return (
     <>

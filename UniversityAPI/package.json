@@ -7,7 +7,9 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "seed-users": "node scripts/seed-users.js",
-    "reset-data": "node scripts/reset-data.js"
+    "reset-data": "node scripts/reset-data.js",
+    "clean-ids": "node scripts/clean-csv-ids.js",
+    "migration-report": "node scripts/migration-report.js"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +21,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
     "swagger-ui-express": "^5.0.1",
     "yamljs": "^0.3.0"
   }

@@ -1,9 +1,9 @@
-// Энгийн <img> хувилбар (Хувилбар A буюу `variant-a` branch-д ашиглана):
-//  - Анхны 1600×500 JPG файлыг (≈72 KB) шууд татна, хэмжээг өөрчлөхгүй
-//  - width/height заагаагүй бол ачаалагдах үед доорх агуулга доош "үсэрнэ" (layout shift)
+// engiin <img> huvilbar (huvilbar A buyu `variant-a` branch-d ashiglana):
+//  - anhnii 1600x500 JPG failiig (~72 KB) shuud tatna, hemjeeg uurchlohgui
+//  - width/height zaagaagui bol achaalagdah uyd doorh aguulga doosh "usrene" (layout shift)
 export default function CourseBannerImg() {
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- харьцуулахын тулд санаатайгаар <img> ашигласан
+    // eslint-disable-next-line @next/next/no-img-element -- haritsuulahiin tuld sanaataigaar <img> ashiglasan
     <img
       src="/images/course.jpg"
       alt="Web System & Technology хичээлийн баннер"

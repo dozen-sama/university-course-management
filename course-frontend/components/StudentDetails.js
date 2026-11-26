@@ -1,5 +1,5 @@
 "use client";
-// Оюутны дэлгэрэнгүй. app/students/page.js-ээс next/dynamic-ээр зөвхөн оюутан сонгоход ачаалагдана.
+// oyutnii delgerengui. app/students/page.js-ees next/dynamic-aar zuvhun oyutan songohod achaalagdana
 export default function StudentDetails({ student, onClose }) {
   return (
     <div className="card">

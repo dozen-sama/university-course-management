@@ -1,4 +1,4 @@
-// Resource бүрийн repository. Нэр нь data/ доторх JSON файлын нэр.
+// resource bolgonii repository. ner n data/ dotorh json failiin ner
 const createRepository = require('./createRepository');
 
 module.exports = {

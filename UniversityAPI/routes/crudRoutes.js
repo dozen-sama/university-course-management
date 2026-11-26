@@ -1,12 +1,12 @@
-// Resource бүрт ижил 6 CRUD замыг эрхийн шалгалттай нь бүртгэнэ.
-//   canWrite  : POST, PUT, PATCH хийж болох role-ууд
-//   canDelete : DELETE хийж болох role-ууд
-// GET-ийг нэвтэрсэн бүх хэрэглэгч (admin, teacher, student) хийж болно.
+// resource bolgond ijil 6 CRUD zamiig erhiin shalgaltai n burtgene
+//   canWrite  : POST, PUT, PATCH hiij boloh role-uud
+//   canDelete : DELETE hiij boloh role-uud
+// GET-iig nevtersen buh hereglegch (admin, teacher, student) hiij bolno
 const { authenticateToken } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/authorize');
 
 function addCrudRoutes(router, controller, { canWrite, canDelete, validate = (req, res, next) => next() }) {
-  // Энэ router-ийн бүх замд эхлээд token шалгана (дараа нь нэмэх relationship замуудад ч хамаарна)
+  // ene router-iin buh zamd ehleed token shalgana (daraa nemeh relationship zamuudad ch hamaarna)
   router.use(authenticateToken);
 
   const write = authorizeRoles(...canWrite);

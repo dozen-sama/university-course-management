@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Welcome from "@/components/Welcome";
 
-// Нүүр хуудас: Server Component. Зөвхөн <Welcome /> нь Client Component.
+// nuur huudas: server component. zuvhun <Welcome /> n client component
 export default function Home() {
   return (
     <>

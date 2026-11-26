@@ -4,10 +4,10 @@ const addCrudRoutes = require('./crudRoutes');
 const controller = require('../controllers/teacherController');
 
 const router = express.Router();
-// Багш нэмэх, засах, устгах: зөвхөн admin
+// bagsh nemeh, zasah, ustgah: zuvhun admin
 addCrudRoutes(router, controller, { canWrite: ['admin'], canDelete: ['admin'] });
 
-// Relationship: багшийн заадаг хичээлүүд
+// relationship: bagshiin zaadag hicheeluud
 router.get('/:id/courses', controller.getCourses);
 
 module.exports = router;

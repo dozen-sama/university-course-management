@@ -1,20 +1,20 @@
-// Request body-г шалгах туслах функц.
-// rules жишээ: { name: { type: 'string' }, credits: { type: 'positiveInt' },
+// request body-g shalgah tuslah function
+// rules jishee: { name: { type: 'string' }, credits: { type: 'positiveInt' },
 //                teacherId: { type: 'id', optional: true } }
 const HttpError = require('./HttpError');
 
-// Нэг утгыг төрөлтэй нь тааруулж шалгана
+// neg utgiig turultei n taaruulj shalgana
 function isValid(value, rule) {
-  if (rule.optional && value === null) return true; // заавал биш талбарт null зөвшөөрнө
+  if (rule.optional && value === null) return true; // zaaval bish talbart null zuvshuurnu
   if (rule.type === 'string') return typeof value === 'string' && value.trim() !== '';
-  // positiveInt ба id: 0-ээс их бүхэл тоо
+  // positiveInt ba id: 0-ees ih buhel too
   return Number.isInteger(value) && value > 0;
 }
 
-// partial = false: POST, PUT. Заавал талбар бүгд ирэх ёстой.
-// partial = true:  PATCH. Ирсэн талбаруудыг л шалгана.
-// Буцаах утга: rules-д байгаа талбаруудыг л агуулсан шинэ объект.
-// Ингэснээр хэрэглэгч "id" эсвэл илүү талбар явуулсан ч хадгалагдахгүй.
+// partial = false: POST, PUT. zaaval talbaruud bugd irne
+// partial = true:  PATCH. irsen talbaruudiig l shalgana
+// butsaah utga: rules-d baigaa talbaruudiig l aguulsan shine object
+// tegeheer "id" esvel iluu talbar ilgeesen ch hadgalagdahgui
 function validate(body, rules, { partial = false } = {}) {
   if (!body || typeof body !== 'object') {
     throw new HttpError(400, 'Request body is required');
@@ -25,7 +25,7 @@ function validate(body, rules, { partial = false } = {}) {
     if (value === undefined) {
       if (partial) continue;
       if (rule.optional) {
-        data[field] = null; // PUT-д ирээгүй заавал биш талбар хоосорно
+        data[field] = null; // PUT-d ireegui zaaval bish talbar hoosorno
         continue;
       }
       throw new HttpError(400, `${field} is required`);

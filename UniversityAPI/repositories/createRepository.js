@@ -1,25 +1,25 @@
-// Repository давхарга: өгөгдлийг хаанаас, яаж хадгалахыг зөвхөн энэ давхарга мэднэ.
-// Лаб 3: массиваас data/<name>.json файл руу шилжсэн. Өөрчлөлт бүр файлд хадгалагдана.
-// Функцуудын нэр, хэрэглээ (findAll, findById, create, ...) Лаб 2-той яг адилхан тул
-// service болон controller-т ямар ч өөрчлөлт ороогүй.
+// repository davharga: ugugdliig haanaas, yaj hadgalahiig zuvhun ene davharga medne
+// lab 3: massivaas data/<name>.json fail ruu shiljsen. uurchlult bolgon failand hadgalagdana
+// function-uudiin ner (findAll, findById, create, ...) lab 2-toi adilhan tul
+// service bolon controller-t uurchlult oroogui
 const fs = require('fs');
 const path = require('path');
 
 function createRepository(name) {
   const file = path.join(__dirname, '..', 'data', `${name}.json`);
 
-  // Файлыг уншиж массив болгоно. Файл гараар засагдсан байж болох тул хүсэлт бүрт дахин уншина.
+  // failiig unshij massiv bolgono. gararaa zasagdsan baij boloh tul huselt bolgond dahin unshina
   function load() {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
   }
 
-  // Массивыг гоё форматтай (2 space) JSON болгож файлд бичнэ
+  // massiviig 2 space-tei json bolgoj failand bichne
   function save(items) {
     fs.writeFileSync(file, JSON.stringify(items, null, 2) + '\n');
   }
 
-  // Шинэ ID = хамгийн их id + 1.
-  // "length + 1" бол устгасны дараа ID давхардана: [1,2]-оос 1-ийг устгахад length+1 = 2 болно.
+  // shine id = hamgiin ih id + 1
+  // "length + 1" bol ustgasnii daraa id davhardana: [1,2]-oos 1-iig ustgahad length+1 = 2 bolno
   function nextId(items) {
     return items.length === 0 ? 1 : Math.max(...items.map((item) => item.id)) + 1;
   }
@@ -31,7 +31,7 @@ function createRepository(name) {
     findById(id) {
       return load().find((item) => item.id === id);
     },
-    // Нэг талбараар хайх, жишээ нь findOneBy('username', 'admin')
+    // neg talbaraar haih, jishee n findOneBy('username', 'admin')
     findOneBy(field, value) {
       return load().find((item) => item[field] === value);
     },
@@ -42,7 +42,7 @@ function createRepository(name) {
       save(items);
       return item;
     },
-    // PUT: объектыг бүхэлд нь солино (id-г хэвээр үлдээнэ)
+    // PUT: objectiig buhelden n solino (id hevteer n uldene)
     replace(id, data) {
       const items = load();
       const index = items.findIndex((item) => item.id === id);
@@ -50,7 +50,7 @@ function createRepository(name) {
       save(items);
       return items[index];
     },
-    // PATCH: ирсэн талбаруудыг л хуучин объект дээр нэмж бичнэ
+    // PATCH: irsen talbaruudiig l huuchin object deer nemj bichne
     update(id, data) {
       const items = load();
       const item = items.find((i) => i.id === id);

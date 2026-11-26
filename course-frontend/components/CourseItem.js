@@ -1,11 +1,11 @@
 "use client";
 import { memo, useState } from "react";
 
-// Нэг хичээлийн мөр. Render хийгдэх бүрт console-д бичнэ.
-// Хэдэн удаа render хийгдсэнийг DevTools → Console-оос тоолно.
+// neg hicheeliin mur. render hiigdeh bolgond console-d bichne
+// heden udaa render hiigdsenig DevTools -> Console-oos toolno
 function CourseItem({ course, isSelected, onSelect }) {
   console.log("Render:", course.code);
-  const [likes, setLikes] = useState(0); // зөвхөн энэ мөрийн өөрийн state
+  const [likes, setLikes] = useState(0); // zuvhun ene muriin uuriin state
 
   return (
     <li className={isSelected ? "course-item selected" : "course-item"}>
@@ -24,7 +24,7 @@ function CourseItem({ course, isSelected, onSelect }) {
   );
 }
 
-// React.memo: props (course, isSelected, onSelect) өөрчлөгдөөгүй бол дахин render хийхгүй.
-// Эцэг компонент (CourseSearch)-ийн counter өөрчлөгдөхөд memo-гүй бол бүх мөр дахин render хийгдэнэ.
-// (Хувилбар A буюу `variant-a` branch-д memo хийгээгүй.)
+// React.memo: props (course, isSelected, onSelect) uurchlugduugui bol dahin render hiihgui
+// etseg component (CourseSearch)-iin counter uurchlugduhud memo-gui bol buh mur dahin render hiigdene
+// (huvilbar A buyu `variant-a` branch-d memo hiigeegui)
 export default memo(CourseItem);

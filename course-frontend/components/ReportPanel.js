@@ -1,6 +1,6 @@
 "use client";
-// React.lazy + Suspense: React-ийн өөрийн lazy loading.
-// import("./Report") нь тусдаа JS файл (chunk) болж, товч дарах хүртэл татагдахгүй.
+// React.lazy + Suspense: react-iin uuriin lazy loading
+// import("./Report") n tusdaa JS fail (chunk) bolj, tovch darah hurtel tatagdahgui
 import { lazy, Suspense, useState } from "react";
 
 const Report = lazy(() => import("./Report"));
@@ -12,7 +12,7 @@ export default function ReportPanel() {
     <div className="card">
       <h2>Тайлан: React.lazy + Suspense</h2>
       {show ? (
-        // Report-ийн JS татагдаж дуустал fallback харагдана
+        // Report-iin JS tatagdaj duustal fallback haragdana
         <Suspense fallback={<p>Тайлангийн компонентыг ачаалж байна...</p>}>
           <Report />
         </Suspense>

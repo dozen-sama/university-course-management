@@ -1,5 +1,5 @@
 "use client";
-// Хайлтын талбар ба "Цэвэрлэх" товч. Утгаа өөрөө хадгалахгүй, эцэг компонентоос (CourseSearch) авна
+// haihiin talbar ba "Цэвэрлэх" tovch. utgaa uuruu hadgalahgui, etseg component-oos (CourseSearch) avna
 // (controlled component).
 export default function SearchBox({ value, onChange, onClear }) {
   return (

@@ -1,5 +1,5 @@
-// Server Component ("use client" байхгүй): интерактив зүйлгүй, зөвхөн холбоос харуулдаг тул
-// браузерт JavaScript илгээх шаардлагагүй.
+// server component ("use client" baihgui): interactive zuilgui, zuvhun holboos haruuldag tul
+// browser-t javascript ilgeeh shaardlagagui
 import Link from "next/link";
 
 const LINKS = [

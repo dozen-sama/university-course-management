@@ -1,6 +1,6 @@
-// /public: нэвтрэлтгүй, зөвхөн унших боломжтой endpoint-ууд.
-// Next.js-ийн SSR/SSG хуудас серверт ажилладаг тул хэрэглэгчийн token (localStorage) байхгүй.
-// Тиймээс /courses-ийг хамгаалалттай үлдээж, нийтэд харуулах өгөгдлийг энд тусад нь гаргасан.
+// /public: nevtreltgui, zuvhun unshih bolomjtoi endpoint-uud
+// next.js-iin SSR/SSG huudas server deer ajilladag tul hereglegchiin token (localStorage) baihgui
+// tiimees /courses-iig hamgaalaltai uldeegeed, niitend haruulah ugugdliig end tusad n gargasan
 const express = require('express');
 const courseService = require('../services/courseService');
 const departmentService = require('../services/departmentService');

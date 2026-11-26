@@ -1,7 +1,7 @@
 "use client";
 import { useUser } from "@/context/UserContext";
 
-// Нэвтэрсэн хэрэглэгчийн нэр, эрхийг Context-оос авч харуулна
+// nevtersen hereglegchiin ner, erhiig context-oos avch haruulna
 export default function UserInfo() {
   const { user, loading } = useUser();
   if (loading) return <span className="muted">...</span>;

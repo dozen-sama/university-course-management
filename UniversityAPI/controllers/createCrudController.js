@@ -1,5 +1,5 @@
-// Controller давхарга: HTTP request-ийг хүлээж аваад service-ийг дуудаж, хариуг status code-той нь буцаана.
-// Service алдаа шидвэл (404, 400) Express 5 түүнийг автоматаар алдаа барих middleware руу дамжуулна.
+// controller davharga: http request-iig huleej avaad service-iig duudaj, hariug status code-toi n butsaana
+// service aldaa shidvel (404, 400) express 5 tuuniig avtomataar aldaa barih middleware ruu damjuulna
 
 function createCrudController(service) {
   return {

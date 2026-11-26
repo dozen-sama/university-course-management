@@ -1,4 +1,4 @@
-"use client"; // useState, onSubmit зэрэг интерактив зүйл тул Client Component
+"use client"; // useState, onSubmit zereg interactive zuil tul client component
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -14,15 +14,15 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event) {
-    event.preventDefault(); // form-ийн анхдагч "хуудас дахин ачаалах" үйлдлийг зогсооно
+    event.preventDefault(); // form-iin anhdagch "huudas dahin achaalah" uildliig zogsoono
     setError("");
     setLoading(true);
     try {
-      const data = await login(username, password); // амжилттай бол token localStorage-д хадгалагдана
-      setUser({ username: data.user.username, role: data.user.role }); // Context-д хэрэглэгчийг хадгална
+      const data = await login(username, password); // amjilttai bol token localStorage-d hadgalagdana
+      setUser({ username: data.user.username, role: data.user.role }); // context-d hereglegchiig hadgalna
       router.push("/dashboard");
     } catch (err) {
-      setError(err.message); // жишээ нь "Invalid username or password"
+      setError(err.message); // jishee n "Invalid username or password"
     } finally {
       setLoading(false);
     }

@@ -1,6 +1,6 @@
 "use client";
-// Server Component (app/page.js) дотор байрласан жижиг Client Component-ийн жишээ.
-// Хуудасны ихэнх нь серверт render хийгдэж, зөвхөн энэ хэсэг л браузерт интерактив болно.
+// server component (app/page.js) dotor bairlasan jijig client component-iin jishee
+// huudasnii ihenh n server deer render hiigdej, zuvhun ene heseg l browser-t interactive bolno
 import { useState } from "react";
 import { useUser } from "@/context/UserContext";
 

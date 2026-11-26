@@ -1,9 +1,9 @@
 "use client";
-// Role-оос хамаарч товч харуулна (useContext-оос хэрэглэгч авна).
-//   student: зөвхөн "Дэлгэрэнгүй"
+// role-oos hamaarch tovch haruulna (useContext-oos hereglegch avna)
+//   student: zuvhun "Дэлгэрэнгүй"
 //   teacher: + "Засах"
 //   admin:   + "Устгах"
-// Товч нуух нь зөвхөн UI. Жинхэнэ хамгаалалт нь backend-ийн 403.
+// tovch nuuh n zuvhun UI. jinhene hamgaalalt n backend-iin 403
 import { useUser } from "@/context/UserContext";
 
 export function canWrite(user) {

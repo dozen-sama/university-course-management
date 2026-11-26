@@ -1,5 +1,5 @@
-// data/*.json файлуудыг анхны өгөгдөл руу буцаана: npm run reset-data
-// (users.json-д хүрэхгүй. Хэрэглэгчдийг npm run seed-users-ээр үүсгэнэ)
+// data/*.json failuudiig anhnii ugugdul ruu butsaana: npm run reset-data
+// (users.json-d hurehgui. hereglegchdiig npm run seed-users-eer uusgene)
 const fs = require('fs');
 const path = require('path');
 const seed = require('../data/seed-data');

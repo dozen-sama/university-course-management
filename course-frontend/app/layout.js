@@ -8,7 +8,7 @@ export const metadata = {
   description: "M.SW322 Вэб систем ба технологи: University Course Management",
 };
 
-// Root layout бол Server Component. Header (client), Sidebar (server) хоёрыг хольж ашиглаж байна.
+// root layout bol server component. Header (client), Sidebar (server) hoyriig holij ashiglaj baina
 export default function RootLayout({ children }) {
   return (
     <html lang="mn">

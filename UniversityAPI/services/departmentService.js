@@ -10,7 +10,7 @@ const service = createCrudService({
   },
 });
 
-// /departments/:id/teachers: тэнхим байгаа эсэхийг шалгаад (байхгүй бол 404) багш нарыг шүүнэ
+// /departments/:id/teachers: tenhim baigaa esehiig shalgaad (baihgui bol 404) bagsh nariig shuune
 service.getTeachers = (id) => {
   const department = service.getById(id);
   return teacherRepository.findAll().filter((t) => t.departmentId === department.id);

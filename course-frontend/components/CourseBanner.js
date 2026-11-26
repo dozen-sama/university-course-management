@@ -1,9 +1,9 @@
-// next/image хувилбар:
-//  - Зургийг WebP/AVIF болгон шахаж, дэлгэцийн өргөнд тохирсон хэмжээгээр өгнө
-//  - width/height мэдэгдэж байгаа тул зураг ачаалагдахад хуудас "үсрэхгүй" (CLS = 0)
-//  - placeholder="blur": ачаалагдах хүртэл бүдэг жижиг хувилбар харуулна
+// next/image huvilbar:
+//  - zurgiig WebP/AVIF bolgon shahaj, delgetsiin urgund tohirson hemjeegeer ugnu
+//  - width/height medegdej baigaa tul zurag achaalagdahad huudas "usrehgui" (CLS = 0)
+//  - placeholder="blur": achaalagdah hurtel budeg jijig huvilbar haruulna
 import Image from "next/image";
-import courseImage from "@/public/images/course.jpg"; // static import: хэмжээг build үед автоматаар мэднэ
+import courseImage from "@/public/images/course.jpg"; // static import: hemjeeg build uyd avtomataar medne
 
 export default function CourseBanner() {
   return (
@@ -11,7 +11,7 @@ export default function CourseBanner() {
       src={courseImage}
       alt="Web System & Technology хичээлийн баннер"
       placeholder="blur"
-      preload // хуудасны дээд хэсэгт байгаа тул түрүүлж ачаална (Next 16-д priority-ийн оронд)
+      preload // huudasnii deed heseg baigaa tul turuulj achaalna (next 16-d priority-iin orond)
       sizes="(max-width: 960px) 100vw, 960px"
       style={{ width: "100%", height: "auto", borderRadius: 8 }}
     />

@@ -16,5 +16,11 @@
     "code": "12601",
     "building": "12",
     "capacity": 50
+  },
+  {
+    "id": 4,
+    "code": "2301",
+    "building": "2",
+    "capacity": 40
   }
 ]

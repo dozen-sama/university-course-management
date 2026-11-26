@@ -1,6 +1,6 @@
 "use client";
-// useContext: нэвтэрсэн хэрэглэгчийн мэдээллийг бүх компонентод props дамжуулахгүйгээр хүргэнэ.
-// Header, Dashboard, CourseActions гэх мэт хаана ч `const { user } = useUser()` гэж авна.
+// useContext: nevtersen hereglegchiin medeelliig buh component-d props damjuulahgui hurgene
+// Header, Dashboard, CourseActions geh met haana ch `const { user } = useUser()` gej avna
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
@@ -8,10 +8,10 @@ import { apiFetch, clearToken, getToken } from "@/lib/api";
 const UserContext = createContext(null);
 
 export function UserProvider({ children }) {
-  const [user, setUser] = useState(null); // { username, role } эсвэл null
-  const [loading, setLoading] = useState(true); // хэрэглэгчийг сэргээж дуусаагүй байна
+  const [user, setUser] = useState(null); // { username, role } esvel null
+  const [loading, setLoading] = useState(true); // hereglegchiig sergeej duusaagui baina
 
-  // Хуудас refresh хийхэд state арилдаг. localStorage-д token байвал /auth/me-ээс хэрэглэгчийг сэргээнэ.
+  // huudas refresh hiihed state arildag. localStorage-d token baival /auth/me-ees hereglegchiig sergeene
   useEffect(() => {
     async function restoreUser() {
       if (getToken()) {
@@ -19,7 +19,7 @@ export function UserProvider({ children }) {
           const me = await apiFetch("/auth/me");
           setUser({ username: me.username, role: me.role });
         } catch {
-          clearToken(); // token хүчингүй эсвэл хугацаа дууссан
+          clearToken(); // token huchingui esvel hugatsaa duussan
         }
       }
       setLoading(false);
@@ -30,7 +30,7 @@ export function UserProvider({ children }) {
   return <UserContext.Provider value={{ user, setUser, loading }}>{children}</UserContext.Provider>;
 }
 
-// Context-ийг авах товч hook
+// context-iig avah tovch hook
 export function useUser() {
   const context = useContext(UserContext);
   if (!context) throw new Error("useUser нь UserProvider дотор хэрэглэгдэх ёстой");

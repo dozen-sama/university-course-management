@@ -1,6 +1,6 @@
-// SSG (Static Site Generation): `npm run build` хийх үед НЭГ УДАА API-аас өгөгдөл татаж HTML үүсгэнэ.
-// Дараа нь хэн ч хандсан тэр бэлэн HTML-ийг өгнө (маш хурдан, гэхдээ өгөгдөл шинэчлэгдэхгүй).
-// Тиймээс build хийхэд backend (port 3000) ажиллаж байх ёстой.
+// SSG (static site generation): `npm run build` hiih uyd NEG UDAA API-aas ugugdul tatj HTML uusgene
+// daraa n hen ch handsan ter belen HTML-iig ugnu (mash hurdan, gehdee ugugdul shinechlegdehgui)
+// tiimees build hiihed backend (port 3000) ajillaj baih ystoi
 
 export const dynamic = "force-static";
 
