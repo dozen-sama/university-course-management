@@ -1,6 +1,18 @@
-# M.SW322 Вэб систем ба технологи: Лаборатори №1–6
+# M.SW322 Вэб систем ба технологи: Лаборатори №1–10
 
 University Course Management: Express REST API + Next.js frontend.
+
+**Зорилго:** Их сургуулийн хичээл, оюутан, багш, тэнхим, өрөөний мэдээллийг удирдах вэб систем. Хэрэглэгч эрхээрээ (admin / teacher / student) нэвтэрч мэдээллийг харах, нэмэх, засах боломжтой.
+
+## Технологи
+| Хэсэг | Технологи |
+|---|---|
+| Backend | Node.js, Express 5, REST API |
+| Өгөгдлийн сан | MongoDB 8 (Docker), Mongoose; бусад нөөц `data/*.json` |
+| Нэвтрэлт | JWT, bcrypt, role-based authorization |
+| Frontend | Next.js 16 (App Router), React |
+| Баримтжуулалт | OpenAPI 3 + Swagger UI (`/api-docs`) |
+| Хэрэгсэл | Git, GitHub, Docker, Postman, MongoDB Compass |
 
 ```
 web-hicheel/
@@ -11,9 +23,17 @@ web-hicheel/
 └── TODO.md            # Оюутны өөрөө хийх ажлууд (screenshot, Lighthouse)
 ```
 
-Шаардлага: Node.js 20+ (Node 24 дээр туршсан).
+Шаардлага: Node.js 20+ (Node 24 дээр туршсан), Docker (MongoDB-д).
 
 ## Ажиллуулах
+
+### 0. MongoDB (Docker)
+```bash
+# анх удаа:
+docker run -d --name mongodb -p 127.0.0.1:27017:27017 -v mongo-data:/data/db --restart unless-stopped mongo:8
+# дараа нь:
+docker start mongodb
+```
 
 ### 1. Backend
 ```bash
@@ -21,8 +41,9 @@ cd UniversityAPI
 npm install
 cp .env.example .env         # дараа нь .env доторх JWT_SECRET-ийг урт санамсаргүй утгаар соль
 npm run seed-users           # data/users.json (bcrypt hash-тай хэрэглэгчид)
-npm start                    # http://localhost:3000
+npm start                    # http://localhost:3000 (Swagger: /api-docs)
 ```
+`.env` доторх `MONGODB_URI` нь MongoDB руу заана (анхдагч: `mongodb://127.0.0.1:27017/university_course_management`).
 Кодоо засах үед `npm run dev` ашиглана (`node --watch`, файл хадгалахад автоматаар дахин асна).
 
 ### 2. Frontend (өөр терминалд)
