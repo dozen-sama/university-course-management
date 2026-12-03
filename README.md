@@ -1,6 +1,6 @@
 # M.SW322 Вэб систем ба технологи: Лаборатори №1–10
 
-University Course Management: Express REST API + Next.js frontend. API port: 5000.
+University Course Management: Express REST API + Next.js frontend. API port: 3000.
 
 **Зорилго:** Их сургуулийн хичээл, оюутан, багш, тэнхим, өрөөний мэдээллийг удирдах вэб систем. Хэрэглэгч эрхээрээ (admin / teacher / student) нэвтэрч мэдээллийг харах, нэмэх, засах боломжтой.
 
