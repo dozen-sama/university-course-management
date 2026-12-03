@@ -3,3 +3,9 @@ node_modules/
 .env.local
 .next/
 my-openapi-practice.yml
+*.log
+.env.production
+out/
+dist/
+build/
+.DS_Store
