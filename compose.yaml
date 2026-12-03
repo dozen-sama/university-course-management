@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo:8
+    container_name: university-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./UniversityAPI
+    container_name: university-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    # JWT_SECRET zereg nuuts utgiig .env-ees avna (compose dotor il bichihgui)
+    env_file:
+      - ./UniversityAPI/.env
+    # environment n env_file-iin utgiig darj bichne
+    environment:
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/university_course_management
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo_data:
