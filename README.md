@@ -62,6 +62,19 @@ Production build: `npm run build && npm start`. SSG хуудас (`/about-course
 | `npm run seed-users` | Туршилтын 3 хэрэглэгчийг дахин үүсгэнэ |
 | `node scripts/create-test-token.js 5s` | 5 секундын дараа хугацаа нь дуусах token (401 тест) |
 
+## Student API (MongoDB + Mongoose)
+Бүх хүсэлтэд `Authorization: Bearer <token>` шаардлагатай. Хариу `{ success, data }` хэлбэртэй.
+
+| Method | Endpoint | Эрх | Тайлбар |
+|---|---|---|---|
+| GET | `/api/students` | admin, teacher | Бүх оюутан |
+| GET | `/api/students?search=bat` | admin, teacher | Нэр, овог, кодоор хайх (том жижиг үсэг ялгахгүй) |
+| GET | `/api/students?page=1&limit=5` | admin, teacher | Хуудаслалт (`pagination` мэдээлэлтэй) |
+| GET | `/api/students/:id` | admin, teacher | Нэг оюутан (олдохгүй бол 404) |
+| POST | `/api/students` | admin, teacher | Шинэ оюутан (validation 400, давхардсан утга 409) |
+| PUT | `/api/students/:id` | admin, teacher | Оюутны мэдээлэл засах |
+| DELETE | `/api/students/:id` | admin | Устгах (200 + message) |
+
 ## Туршилтын хэрэглэгчид
 | username | password | role |
 |---|---|---|
