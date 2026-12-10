@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/courses", label: "Courses" },
   { href: "/students", label: "Students" },
   { href: "/reports", label: "Reports" },
+  { href: "/assistant", label: "AI туслах" },
 ];
 
 const RENDERING = [

@@ -46,6 +46,7 @@ app.use('/api/courses', require('./routes/courses'));
 app.use('/api/departments', require('./routes/departments'));
 app.use('/api/teachers', require('./routes/teachers'));
 app.use('/api/rooms', require('./routes/rooms'));
+app.use('/api/ai', require('./routes/ai'));
 
 // deerh zamuudiin alind ch taaraagui huselt -> 404
 app.use((req, res) => {
