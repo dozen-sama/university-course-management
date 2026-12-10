@@ -25,6 +25,7 @@ export default function Header() {
       <Link href="/courses">Courses</Link>
       <Link href="/students">Students</Link>
       <Link href="/reports">Reports</Link>
+      <Link href="/assistant">AI туслах</Link>
       <span className="spacer" />
       <UserInfo />
       {user ? (
