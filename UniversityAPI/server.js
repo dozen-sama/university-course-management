@@ -48,6 +48,9 @@ app.use('/api/teachers', require('./routes/teachers'));
 app.use('/api/rooms', require('./routes/rooms'));
 app.use('/api/ai', require('./routes/ai'));
 
+const http = require('http');
+const { Server } = require('socket.io');
+
 // deerh zamuudiin alind ch taaraagui huselt -> 404
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
@@ -56,9 +59,31 @@ app.use((req, res) => {
 // aldaa barih middleware
 app.use(errorHandler);
 
+// socket.io: express app-iig http server-t oroono
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: { origin: process.env.CORS_ORIGIN || 'http://localhost:3001' },
+});
+
+io.on('connection', (socket) => {
+  console.log('Socket connected:', socket.id);
+
+  // client tuhain hicheeliin uruu (room) ruu orno
+  socket.on('joinCourse', (courseId) => {
+    socket.join(`course-${courseId}`);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('Socket disconnected:', socket.id);
+  });
+});
+
+// controller-uudaas io-g ashiglah bolomjtoi bolgono
+app.set('io', io);
+
 // mongodb -tei holbogdsonii daraa server asaana
 connectDB().then(() => {
-  app.listen(PORT, () => {
+  server.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
   });
 });
